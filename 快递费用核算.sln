@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "核算", "核算\核算.csproj", "{636AA532-A156-4AE8-9804-10A1153DCD30}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{636AA532-A156-4AE8-9804-10A1153DCD30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{636AA532-A156-4AE8-9804-10A1153DCD30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{636AA532-A156-4AE8-9804-10A1153DCD30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{636AA532-A156-4AE8-9804-10A1153DCD30}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

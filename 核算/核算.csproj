@@ -1,0 +1,326 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{636AA532-A156-4AE8-9804-10A1153DCD30}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>核算</RootNamespace>
+    <AssemblyName>核算</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.9.0.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\Portable.BouncyCastle.1.9.0\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=1.40.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\Dapper.1.42\lib\net45\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.3.3.11, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\SharpZipLib.1.3.3\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\NPOI.2.5.6\lib\net45\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\NPOI.2.5.6\lib\net45\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\NPOI.2.5.6\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\NPOI.2.5.6\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.SQLite, Version=1.0.65.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL\SQLite32\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\条码分发系统\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helper\CheckedListBoxHelper.cs" />
+    <Compile Include="Helper\DataTableHelper.cs" />
+    <Compile Include="Helper\Enums.cs" />
+    <Compile Include="Helper\ExcelHelper.cs" />
+    <Compile Include="Helper\IgnoreAttribute.cs" />
+    <Compile Include="Helper\LocalDeletedAttribute.cs" />
+    <Compile Include="Helper\NoDisplayAttribute.cs" />
+    <Compile Include="Helper\SM4Helper.cs" />
+    <Compile Include="Helper\SqliteHelper.cs" />
+    <Compile Include="Helper\TableAttribute.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\客户\寄件人\EditSender.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\客户\寄件人\EditSender.Designer.cs">
+      <DependentUpon>EditSender.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\快递类型\AddExpressGoodsType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\快递类型\AddExpressGoodsType.Designer.cs">
+      <DependentUpon>AddExpressGoodsType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\快递类型\ExpressTypeManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\快递类型\ExpressTypeManagement.Designer.cs">
+      <DependentUpon>ExpressTypeManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\价格\EditCustomerPrice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\价格\EditCustomerPrice.Designer.cs">
+      <DependentUpon>EditCustomerPrice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\价格\FixedPriceConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\价格\FixedPriceConfig.Designer.cs">
+      <DependentUpon>FixedPriceConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\字段\FieldConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\字段\FieldConfig.Designer.cs">
+      <DependentUpon>FieldConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\客户\EditCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\客户\EditCustomer.Designer.cs">
+      <DependentUpon>EditCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\客户\CustomerManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\客户\CustomerManagement.Designer.cs">
+      <DependentUpon>CustomerManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\快递公司\AddExpressCompany.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\快递公司\AddExpressCompany.Designer.cs">
+      <DependentUpon>AddExpressCompany.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\快递大区\EditExpressArea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\快递大区\EditExpressArea.Designer.cs">
+      <DependentUpon>EditExpressArea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\快递大区\ExpressAreaManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\快递大区\ExpressAreaManagement.Designer.cs">
+      <DependentUpon>ExpressAreaManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\快递公司\ExpressCompanyManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\快递公司\ExpressCompanyManagement.Designer.cs">
+      <DependentUpon>ExpressCompanyManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\价格\PriceManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\价格\PriceManagement.Designer.cs">
+      <DependentUpon>PriceManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\省份配置\EditProvince.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\省份配置\EditProvince.Designer.cs">
+      <DependentUpon>EditProvince.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\省份配置\ProvinceManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\省份配置\ProvinceManagement.Designer.cs">
+      <DependentUpon>ProvinceManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\客户\寄件人\SenderManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\客户\寄件人\SenderManagement.Designer.cs">
+      <DependentUpon>SenderManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\系统配置\SystemConfigManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\系统配置\SystemConfigManagement.Designer.cs">
+      <DependentUpon>SystemConfigManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\邮政改址撤单\CancelOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\邮政改址撤单\CancelOrder.Designer.cs">
+      <DependentUpon>CancelOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\重量等级\EditWeightGrade.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\重量等级\EditWeightGrade.Designer.cs">
+      <DependentUpon>EditWeightGrade.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Menus\重量等级\WeightGradeManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menus\重量等级\WeightGradeManagement.Designer.cs">
+      <DependentUpon>WeightGradeManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Entity\Base\BaseEntity.cs" />
+    <Compile Include="Models\Entity\T_Customer.cs" />
+    <Compile Include="Models\Entity\T_ExpressArea.cs" />
+    <Compile Include="Models\Entity\T_ExpressCompany.cs" />
+    <Compile Include="Models\Entity\T_ExpressGoodsType.cs" />
+    <Compile Include="Models\Entity\T_FieldConfig.cs" />
+    <Compile Include="Models\Entity\T_Price.cs" />
+    <Compile Include="Models\Entity\T_Province.cs" />
+    <Compile Include="Models\Entity\T_Sender.cs" />
+    <Compile Include="Models\Entity\T_SystemConfig.cs" />
+    <Compile Include="Models\Entity\T_Tenant.cs" />
+    <Compile Include="Models\Entity\T_WeightGrade.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\BaseService.cs" />
+    <Compile Include="Service\CustomerService.cs" />
+    <Compile Include="Service\ExpressAreaService.cs" />
+    <Compile Include="Service\ExpressCompanyService.cs" />
+    <Compile Include="Service\ExpressGoodsTypeService.cs" />
+    <Compile Include="Service\FieldConfigService.cs" />
+    <Compile Include="Service\PriceService.cs" />
+    <Compile Include="Service\ProvinceService.cs" />
+    <Compile Include="Service\WeightGradeService.cs" />
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\价格\EditCustomerPrice.resx">
+      <DependentUpon>EditCustomerPrice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\价格\FixedPriceConfig.resx">
+      <DependentUpon>FixedPriceConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\字段\FieldConfig.resx">
+      <DependentUpon>FieldConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\客户\CustomerManagement.resx">
+      <DependentUpon>CustomerManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\客户\EditCustomer.resx">
+      <DependentUpon>EditCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\客户\寄件人\EditSender.resx">
+      <DependentUpon>EditSender.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\快递公司\AddExpressCompany.resx">
+      <DependentUpon>AddExpressCompany.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\快递大区\EditExpressArea.resx">
+      <DependentUpon>EditExpressArea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\快递大区\ExpressAreaManagement.resx">
+      <DependentUpon>ExpressAreaManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\快递公司\ExpressCompanyManagement.resx">
+      <DependentUpon>ExpressCompanyManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\价格\PriceManagement.resx">
+      <DependentUpon>PriceManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\快递类型\AddExpressGoodsType.resx">
+      <DependentUpon>AddExpressGoodsType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\快递类型\ExpressTypeManagement.resx">
+      <DependentUpon>ExpressTypeManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\省份配置\EditProvince.resx">
+      <DependentUpon>EditProvince.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\省份配置\ProvinceManagement.resx">
+      <DependentUpon>ProvinceManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\客户\寄件人\SenderManagement.resx">
+      <DependentUpon>SenderManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\系统配置\SystemConfigManagement.resx">
+      <DependentUpon>SystemConfigManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\邮政改址撤单\CancelOrder.resx">
+      <DependentUpon>CancelOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\重量等级\EditWeightGrade.resx">
+      <DependentUpon>EditWeightGrade.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menus\重量等级\WeightGradeManagement.resx">
+      <DependentUpon>WeightGradeManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
